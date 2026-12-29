@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECOLEM - Gestion scolaire</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#243047}
+header{background:#123b70;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+header h1{font-size:24px}
+header small{font-size:12px;color:#c9dafa}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav{width:225px;background:#fff;padding:18px 12px;border-right:1px solid #ddd}
+nav button{display:block;width:100%;border:0;background:none;text-align:left;padding:13px;margin-bottom:5px;border-radius:7px;font-size:14px;color:#34445c;cursor:pointer}
+nav button:hover,nav button.active{background:#e5efff;color:#1456a0;font-weight:bold}
+main{flex:1;padding:25px;min-width:0}
+h2{margin-bottom:20px;color:#163d70}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:25px}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #0000000b}
+.card p{color:#66758b;font-size:13px;margin-bottom:12px}
+.card strong{font-size:26px;color:#164b86}
+.section{display:none;background:white;padding:20px;border-radius:10px}
+.section.active{display:block}
+input,select{padding:11px;border:1px solid #ccd5e2;border-radius:6px;width:100%;margin:7px 0 14px}
+.action{background:#1456a0;color:white;border:0;padding:11px 17px;border-radius:6px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{padding:12px;border-bottom:1px solid #e5e9ef;text-align:left;font-size:13px}
+th{background:#f0f4fa}
+.table-wrap{overflow-x:auto}
+.welcome{background:#e5efff;padding:20px;border-radius:10px;margin-bottom:20px;color:#164b86}
+@media(max-width:700px){
+.layout{display:block}
+nav{width:100%;display:flex;overflow-x:auto;padding:8px}
+nav button{min-width:115px;text-align:center;font-size:12px}
+main{padding:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<h1>ECOLEM</h1>
+<small>Plateforme de gestion scolaire</small>
+</div>
+<div>Administration</div>
+</header>
+
+<div class="layout">
+<nav>
+<button class="active" onclick="showSection('dashboard',this)">Tableau de bord</button>
+<button onclick="showSection('eleves',this)">Élèves</button>
+<button onclick="showSection('parents',this)">Parents</button>
+<button onclick="showSection('classes',this)">Classes</button>
+<button onclick="showSection('enseignants',this)">Enseignants</button>
+<button onclick="showSection('notes',this)">Notes</button>
+<button onclick="showSection('absences',this)">Absences</button>
+<button onclick="showSection('paiements',this)">Paiements</button>
+<button onclick="showSection('bulletins',this)">Bulletins</button>
+<button onclick="showSection('parametres',this)">Paramètres</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="section active">
+<div class="welcome">
+<h2>Bienvenue sur ECOLEM</h2>
+<p>Votre espace de gestion scolaire.</p>
+</div>
+<div class="cards">
+<div class="card"><p>Élèves inscrits</p><strong id="totalEleves">0</strong></div>
+<div class="card"><p>Classes</p><strong>0</strong></div>
+<div class="card"><p>Enseignants</p><strong>0</strong></div>
+<div class="card"><p>Paiements enregistrés</p><strong>0</strong></div>
+</div>
+<h3>Gestion de votre établissement</h3>
+<p style="margin-top:12px;color:#66758b">Utilisez le menu pour accéder aux différents modules.</p>
+</section>
+
+<section id="eleves" class="section">
+<h2>Gestion des élèves</h2>
+<form id="studentForm">
+<label>Matricule</label>
+<input id="matricule" required placeholder="Matricule de l'élève">
+<label>Nom</label>
+<input id="nom" required placeholder="Nom">
+<label>Prénoms</label>
+<input id="prenoms" required placeholder="Prénoms">
+<label>Classe</label>
+<select id="classe">
+<option>6e</option><option>5e</option><option>4e</option>
+<option>3e</option><option>2nde</option><option>1ère</option>
+<option>Terminale</option>
+</select>
+<button class="action" type="submit">Enregistrer l'élève</button>
+</form>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Matricule</th><th>Nom</th><th>Prénoms</th><th>Classe</th></tr></thead>
+<tbody id="studentList"></tbody>
+</table>
+</div>
+</section>
+
+<section id="parents" class="section">
+<h2>Gestion des parents</h2>
+<p>Module de gestion des parents et tuteurs : à connecter.</p>
+</section>
+
+<section id="classes" class="section">
+<h2>Gestion des classes</h2>
+<p>Organisation des niveaux, cycles et classes : à configurer.</p>
+</section>
+
+<section id="enseignants" class="section">
+<h2>Gestion des enseignants</h2>
+<p>Gestion du personnel enseignant : à configurer.</p>
+</section>
+
+<section id="notes" class="section">
+<h2>Notes et évaluations</h2>
+<p>Saisie des notes, calcul des moyennes et classements : à développer.</p>
+</section>
+
+<section id="absences" class="section">
+<h2>Absences et retards</h2>
+<p>Suivi des absences, retards et justificatifs : à développer.</p>
+</section>
+
+<section id="paiements" class="section">
+<h2>Gestion des paiements</h2>
+<p>Frais scolaires, versements et reçus : à développer.</p>
+</section>
+
+<section id="bulletins" class="section">
+<h2>Bulletins scolaires</h2>
+<p>Préparation et impression des bulletins : à développer.</p>
+</section>
+
+<section id="parametres" class="section">
+<h2>Paramètres</h2>
+<label>Nom de l'établissement</label>
+<input value="Collège Kouassi Haudy Marcel">
+<label>Année scolaire</label>
+<input value="2026-2027">
+<button class="action" onclick="alert('Paramètres enregistrés localement.')">Enregistrer</button>
+</section>
+
+</main>
+</div>
+
+<script>
+function showSection(id,button){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+let students=JSON.parse(localStorage.getItem('ecolem_students')||'[]');
+
+function renderStudents(){
+document.getElementById('studentList').innerHTML=students.map(s=>
+`<tr><td>${escapeHTML(s.matricule)}</td><td>${escapeHTML(s.nom)}</td><td>${escapeHTML(s.prenoms)}</td><td>${escapeHTML(s.classe)}</td></tr>`
+).join('');
+document.getElementById('totalEleves').textContent=students.length;
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+document.getElementById('studentForm').addEventListener('submit',function(e){
+e.preventDefault();
+let matricule=document.getElementById('matricule').value.trim();
+if(students.some(s=>s.matricule===matricule)){
+alert('Ce matricule existe déjà.');
+return;
+}
+students.push({
+matricule,
+nom:document.getElementById('nom').value.trim(),
+prenoms:document.getElementById('prenoms').value.trim(),
+classe:document.getElementById('classe').value
+});
+localStorage.setItem('ecolem_students',JSON.stringify(students));
+this.reset();
+renderStudents();
+alert('Élève enregistré.');
+});
+
+renderStudents();
+</script>
+
+</body>
+</html>
